@@ -3,26 +3,35 @@ import 'package:flutter/material.dart';
 class CategoryCard extends StatelessWidget {
   final String title;
   final String subtitle;
+  final String image;
 
-  CategoryCard({required this.title, required this.subtitle});
+  const CategoryCard({
+    Key? key,
+    required this.title,
+    required this.subtitle,
+    required this.image,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5),
-      height: 120,
+      margin: const EdgeInsets.all(6),
+      height: 160,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 5)
+        ],
         image: DecorationImage(
-          image: NetworkImage("https://picsum.photos/200?$title"),
+          image: NetworkImage(image),
           fit: BoxFit.cover,
         ),
       ),
       child: Container(
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: [Colors.black54, Colors.transparent],
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
@@ -32,9 +41,12 @@ class CategoryCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(title,
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold)),
             Text(subtitle,
-                style: TextStyle(color: Colors.white, fontSize: 10)),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 10)),
           ],
         ),
       ),
