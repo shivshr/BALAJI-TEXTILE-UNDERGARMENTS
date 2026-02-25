@@ -1,80 +1,117 @@
 import 'package:flutter/material.dart';
-import '../screens/category_screen.dart';
 
-class CustomAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Function(String) onCategoryTap;
-  final String? selectedCategory;
 
-  CustomAppBar({
-    required this.onCategoryTap,
-    required this.selectedCategory,
-  });
+  const CustomAppBar({
+  Key? key,
+  required this.onCategoryTap,
+}) : super(key: key);
+  @override
+  Size get preferredSize => Size.fromHeight(140);
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 1,
-      title: Row(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      height: 140,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFFB2DFDB), Color(0xFFE0F7FA)],
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text("Balaji",
-                  style: TextStyle(color: Colors.black)),
-              Text("Textile & Garments",
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+
+              // 🔥 LOCATION ROW
+              Row(
+                children: [
+                  Icon(Icons.location_on, size: 18),
+                  SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      "167, 1401, 4th Tank Road",
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  CircleAvatar(
+                    radius: 16,
+                    child: Icon(Icons.person, size: 18),
+                  )
+                ],
+              ),
+
+              // 🔥 SEARCH ROW (FIX OVERFLOW)
+              Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Container(
+                      height: 40,
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.search, size: 18),
+                          SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              "Search Products",
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(width: 8),
+
+                  // 🔥 FIXED BUTTON (NO OVERFLOW)
+                  Flexible(
+                    child: Container(
+                      height: 40,
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.orange,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        "Try",
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+           // 🔥 CATEGORY BUTTONS (IMPORTANT)
+             
             ],
           ),
-
-          SizedBox(width: 25),
-
-          menuItem(context, "MEN"),
-          SizedBox(width: 12),
-          menuItem(context, "WOMEN"),
-          SizedBox(width: 12),
-          menuItem(context, "KIDS"),
-
-          Spacer(),
-
-          Icon(Icons.search, color: Colors.black),
-          SizedBox(width: 10),
-
-          Text("Login", style: TextStyle(color: Colors.black)),
-        ],
+        ),
       ),
     );
   }
 
-  Widget menuItem(BuildContext context, String title) {
-  bool isSelected = selectedCategory == title;
-
-  return InkWell(
-    onTap: () {
-      onCategoryTap(title);
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => CategoryScreen(title: title),
-        ),
-      );
-    },
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+  Widget categoryBtn(String title) {
+    return GestureDetector(
+      onTap: () => onCategoryTap(title),
       child: Text(
         title,
         style: TextStyle(
+          fontWeight: FontWeight.bold,
           fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: isSelected ? Colors.red : Colors.black,
         ),
       ),
-    ),
-  );
-}
-
-  @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight);
+    );
+  }
 }

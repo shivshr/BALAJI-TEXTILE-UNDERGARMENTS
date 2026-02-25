@@ -6,49 +6,59 @@ class CategoryCard extends StatelessWidget {
   final String image;
 
   const CategoryCard({
-    Key? key,
     required this.title,
     required this.subtitle,
     required this.image,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(6),
-      height: 160,
+      margin: EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(color: Colors.black12, blurRadius: 5)
-        ],
-        image: DecorationImage(
-          image: NetworkImage(image),
-          fit: BoxFit.cover,
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          colors: [Colors.grey.shade300, Colors.grey.shade400],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
       ),
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          gradient: const LinearGradient(
-            colors: [Colors.black54, Colors.transparent],
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Text(title,
-                style: const TextStyle(
+      child: Stack(
+        alignment: Alignment.bottomLeft,
+        children: [
+          Positioned.fill(
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: Image.asset(
+      image,
+      fit: BoxFit.cover,
+    ),
+  ),
+),
+          Padding(
+            padding: EdgeInsets.all(10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
                     color: Colors.white,
-                    fontWeight: FontWeight.bold)),
-            Text(subtitle,
-                style: const TextStyle(
-                    color: Colors.white, fontSize: 10)),
-          ],
-        ),
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.white70,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
       ),
     );
   }

@@ -1,26 +1,62 @@
-List<Map<String, String>> categories = [
+final List<Map<String, String>> categoryCards = [
   {
     "title": "MEN",
-    "subtitle": "Shirts, Jeans",
-    "image":
-        "https://images.unsplash.com/photo-1520975916090-3105956dac38"
+    "subtitle": "Top Wear",
+    "image": "assets/images/men.jpg",
   },
   {
     "title": "WOMEN",
-    "subtitle": "Saree, Kurti",
-    "image":
-        "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"
+    "subtitle": "Trending",
+    "image": "assets/images/women.jpg",
   },
   {
     "title": "KIDS",
-    "subtitle": "T-Shirts, Frocks",
-    "image":
-        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9"
+    "subtitle": "Cute Styles",
+    "image": "assets/images/kids.jpg",
   },
   {
     "title": "ETHNIC",
-    "subtitle": "Kurta, Lehenga",
-    "image":
-        "https://images.unsplash.com/photo-1583391733956-6c78276477e2"
+    "subtitle": "Festive Wear",
+    "image": "assets/images/ethnic.jpg",
   },
 ];
+final Map<String, List<String>> categories = {
+  "MEN": [
+    "Shirts",
+    "T-Shirts",
+    "Jeans",
+    "Trousers",
+    "Chinos",
+    "Shorts",
+    "Jackets",
+    "Coats",
+    "Sweaters",
+    "Hoodies",
+    "Sweatshirts",
+    "Gloves"
+  ],
+
+  "WOMEN": [
+    "Shirts",
+    "T-Shirts",
+    "Jeans",
+    "Trousers",
+    "Chinos",
+    "Palazzos",
+    "Shorts",
+    "Leggings",
+    "Jeggings",
+    "Capris",
+    "Jackets",
+    "Coats",
+    "Sweaters",
+    "Hoodies",
+    "Sweatshirts",
+    "Scarves",
+    "Gloves",
+    "Bras",
+    "Panties",
+    "Pajama Sets",
+    "Nightgowns"
+  ]
+};
