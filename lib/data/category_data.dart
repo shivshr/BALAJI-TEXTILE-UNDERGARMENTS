@@ -2,7 +2,7 @@ final List<Map<String, String>> categoryCards = [
   {
     "title": "MEN",
     "subtitle": "Top Wear",
-    "image": "assets/images/men.jpg",
+    "image": "assets/images/men.webp",
   },
   {
     "title": "WOMEN",
@@ -12,12 +12,12 @@ final List<Map<String, String>> categoryCards = [
   {
     "title": "KIDS",
     "subtitle": "Cute Styles",
-    "image": "assets/images/kids.jpg",
+    "image": "assets/images/kids.jpeg",
   },
   {
     "title": "ETHNIC",
     "subtitle": "Festive Wear",
-    "image": "assets/images/ethnic.jpg",
+    "image": "assets/images/ethnic.webp",
   },
 ];
 final Map<String, List<String>> categories = {

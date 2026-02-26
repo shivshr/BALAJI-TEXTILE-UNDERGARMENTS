@@ -4,12 +4,12 @@ import '../widgets/product_card.dart';
 
 class ProductListScreen extends StatefulWidget {
   final String category;
+  final String? type; 
 
-
-  const ProductListScreen({
+const ProductListScreen({
   super.key,
   required this.category,
-  
+  this.type,   // ✅ ADD THIS LINE
 });
   @override
   State<ProductListScreen> createState() => _ProductListScreenState();
@@ -22,7 +22,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
   Widget build(BuildContext context) {
     // 🔥 Filter products by category
     final filtered = products.where((p) {
-  return p["category"] == widget.category;
+  if (widget.type == null) {
+    return p["category"] == widget.category;
+  }
+  return p["category"] == widget.category &&
+         p["type"] == widget.type;
 }).toList();
 
     return Scaffold(

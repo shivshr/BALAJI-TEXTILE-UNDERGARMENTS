@@ -1,4 +1,5 @@
 import '../screens/category_screen.dart';
+import '../screens/product_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import '../widgets/app_bar_widget.dart';
@@ -14,6 +15,14 @@ class HomeScreen extends StatefulWidget {
 }
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
+  void openCategory(BuildContext context, String category) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => CategoryScreen(title: category),
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +119,7 @@ onTap: () {
                 borderRadius: BorderRadius.circular(16),
                 image: DecorationImage(
                   image: AssetImage(cat["image"]!),
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fitWidth,
                 ),
               ),
               child: Container(
@@ -150,12 +159,33 @@ onTap: () {
   // 🔥 BANNER
   Widget buildBannerSlider() {
     final banners = [
-      "New Summer Collection",
-      "Ramzan & Ugadi Collection",
-      "Men Special Collection",
-      "Women Special Collection",
-      "Kids Collection"
-    ];
+  {
+    "image": "assets/images/banner1.png",
+    "title": "New Summer Collection",
+    "category": "SUMMER",
+  },
+  {
+    "image": "assets/images/banner2.png",
+    "title": "Ramzan & Ugadi Collection",
+    "category": "ETHNIC",
+  },
+  {
+    "image": "assets/images/banner3.png",
+    "title": "Men Special Collection",
+    "category": "MEN'S COLLECTION",
+  },
+  {
+    "image": "assets/images/banner4.png",
+    "title": "Women Special Collection",
+    "category": "WOMEN'S COLLECTION",
+  },
+  {
+    "image": "assets/images/banner5.png",
+    "title": "Kids Collection",
+    "category": "KIDS'S COLLECTION",
+  },
+];
+
 
     return Padding(
       padding: EdgeInsets.all(12),
@@ -165,41 +195,66 @@ onTap: () {
           autoPlay: true,
           enlargeCenterPage: true,
         ),
-        items: banners.map((text) {
-          return Container(
+        items: banners.map((banner) {
+  return GestureDetector(
+    onTap: () {
+      openCategory(context, banner["category"]!);
+    },
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(15),
+      child: Stack(
+        children: [
+
+          // 🔥 IMAGE
+          Image.asset(
+            banner["image"]!,
+            fit: BoxFit.cover,
+            width: double.infinity,
+          ),
+
+          // 🔥 OVERLAY
+          Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Colors.black87,
-            ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    text,
-                    style: TextStyle(color: Colors.white, fontSize: 20),
-                  ),
-                  SizedBox(height: 6),
-                  TweenAnimationBuilder(
-                    tween: Tween<double>(begin: 0.9, end: 1.2),
-                    duration: Duration(seconds: 1),
-                    builder: (context, double scale, child) {
-                      return Transform.scale(scale: scale, child: child);
-                    },
-                    child: Text(
-                      "10% OFF",
-                      style: TextStyle(
-                        color: Colors.amber,
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
+              gradient: LinearGradient(
+                colors: [Colors.black54, Colors.transparent],
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
               ),
             ),
-          );
-        }).toList(),
+          ),
+
+          // 🔥 TEXT
+          Positioned(
+            bottom: 20,
+            left: 15,
+            right: 15,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  banner["title"]!,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                  ),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  "10% OFF",
+                  style: TextStyle(
+                    color: Colors.amber,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}).toList(),
       ),
     );
   }

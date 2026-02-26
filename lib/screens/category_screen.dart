@@ -128,28 +128,28 @@ class CategoryScreen extends StatelessWidget {
   // 👧 GIRLS DATA
   List<Map<String, String>> girlsData() {
     return [
-      {"title": "Girl 0-3M", "image": "assets/kids/g1.png"},
-      {"title": "Girl 3-6M", "image": "assets/kids/g2.png"},
-      {"title": "Girl 6-12M", "image": "assets/kids/g3.png"},
-      {"title": "Girl 1-2Y", "image": "assets/kids/g4.png"},
-      {"title": "Girl 2-3Y", "image": "assets/kids/g5.png"},
-      {"title": "Girl 3-4Y", "image": "assets/kids/g6.png"},
-      {"title": "Girl 4-5Y", "image": "assets/kids/g7.png"},
-      {"title": "Girl 5-6Y", "image": "assets/kids/g8.png"},
+      {"title": "Girl 0-3M", "image": "assets/kids/g1.webp"},
+      {"title": "Girl 3-6M", "image": "assets/kids/g2.webp"},
+      {"title": "Girl 6-12M", "image": "assets/kids/g3.webp"},
+      {"title": "Girl 1-2Y", "image": "assets/kids/g4.webp"},
+      {"title": "Girl 3-5Y", "image": "assets/kids/g5.jpeg"},
+      {"title": "Girl 5-7Y", "image": "assets/kids/g6.jpeg"},
+      {"title": "Girl 8-10Y", "image": "assets/kids/g7.png"},
+      {"title": "Girl 11-13Y", "image": "assets/kids/g8.png"},
     ];
   }
 
   // 👦 BOYS DATA
   List<Map<String, String>> boysData() {
     return [
-      {"title": "Boy 0-3M", "image": "assets/kids/b1.png"},
-      {"title": "Boy 3-6M", "image": "assets/kids/b2.png"},
-      {"title": "Boy 6-12M", "image": "assets/kids/b3.png"},
-      {"title": "Boy 1-2Y", "image": "assets/kids/b4.png"},
-      {"title": "Boy 2-3Y", "image": "assets/kids/b5.png"},
-      {"title": "Boy 3-4Y", "image": "assets/kids/b6.png"},
-      {"title": "Boy 4-5Y", "image": "assets/kids/b7.png"},
-      {"title": "Boy 5-6Y", "image": "assets/kids/b8.png"},
+      {"title": "Boy 0-3M", "image": "assets/kids/b1.jpg"},
+      {"title": "Boy 3-6M", "image": "assets/kids/b2.webp"},
+      {"title": "Boy 6-12M", "image": "assets/kids/g3.jpeg"},
+      {"title": "Boy 1-2Y", "image": "assets/kids/b4.webp"},
+      {"title": "Boy 3-5YY", "image": "assets/kids/b5.jpeg"},
+      {"title": "Boy 5-7Y", "image": "assets/kids/b6.webp"},
+      {"title": "Boy 8-10Y", "image": "assets/kids/b7.webp"},
+      {"title": "Boy 11-13Y", "image": "assets/kids/b8.webp"},
     ];
   }
 }
