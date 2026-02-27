@@ -76,15 +76,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   // 🔥 FIXED BUTTON (NO OVERFLOW)
                   Flexible(
                     child: Container(
-                      height: 40,
+                      height: 50,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      padding: EdgeInsets.symmetric(horizontal: 15),
                       decoration: BoxDecoration(
                         color: Colors.orange,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        "Try At HOME",
+                         "Try" 
+                        "At Home",
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: Colors.white),
                       ),
